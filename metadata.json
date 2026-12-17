@@ -1,0 +1,6 @@
+{
+  "name": "FolioScope",
+  "description": "AI Resume Analyzer, ATS Score Evaluator, Career Guidance, Skill Gap Analysis, and Personalized Course Recommendations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
