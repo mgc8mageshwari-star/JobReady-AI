@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MessageSquare, Send, X } from 'lucide-react';
 import { CareerChatMessage, ResumeAnalysisResult } from '../types';
+import { parseJsonResponse } from '../utils/apiClient';
 
 interface CareerCoachPanelProps {
   analysis: ResumeAnalysisResult;
@@ -59,10 +60,10 @@ export const CareerCoachPanel: React.FC<CareerCoachPanelProps> = ({
           messages: nextMessages,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Could not reach Career Advisor.');
-      }
+      const data = await parseJsonResponse<{ reply: string }>(
+        res,
+        'Could not reach Career Advisor.'
+      );
       setMessages((prev) => [
         ...prev,
         { role: 'assistant', text: data.reply },

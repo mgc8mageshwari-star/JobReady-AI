@@ -27,6 +27,7 @@ import {
   ResumeAnalysisResult,
   SavedAnalysisRecord,
 } from './types';
+import { parseJsonResponse } from './utils/apiClient';
 
 const HISTORY_STORAGE_KEY = 'folioscope_history_v1';
 const COURSES_STORAGE_KEY = 'folioscope_course_progress_v1';
@@ -120,10 +121,10 @@ export default function App() {
         }),
       });
 
-      const data = await response.json();
-      if (!response.ok) {
-        throw new Error(data.error || 'Failed to analyze resume.');
-      }
+      const data = await parseJsonResponse<{ analysis: ResumeAnalysisResult }>(
+        response,
+        'Failed to analyze resume.'
+      );
 
       const result = data.analysis as ResumeAnalysisResult;
       setActiveAnalysis(result);

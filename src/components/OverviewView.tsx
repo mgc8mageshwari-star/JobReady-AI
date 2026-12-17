@@ -10,6 +10,7 @@ import {
 import { ResumeAnalysisResult, RewrittenBulletOption } from '../types';
 import { AtsScoreGauge } from './AtsScoreGauge';
 import { WorkspaceTab } from './TopBar';
+import { parseJsonResponse } from '../utils/apiClient';
 
 interface OverviewViewProps {
   analysis: ResumeAnalysisResult;
@@ -68,10 +69,10 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           missingKeywords: analysis.atsEvaluation.missingKeywords.map((k) => k.keyword),
         }),
       });
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.error || 'Could not rewrite bullet.');
-      }
+      const data = await parseJsonResponse<{ improvedBullets?: RewrittenBulletOption[] }>(
+        res,
+        'Could not rewrite bullet.'
+      );
       setRewriteResults((prev) => ({
         ...prev,
         [index]: data.improvedBullets || [],
